@@ -1,0 +1,6 @@
+# Git ignore for AI Industry Chain project
+__pycache__/
+*.pyc
+.DS_Store
+*.bak
+Thumbs.db
