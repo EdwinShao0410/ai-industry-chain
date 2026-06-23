@@ -25,15 +25,17 @@ STOCK_CODES = [
     'sz002897','sz002916',
     'sz300054','sz300223','sz300249','sz300308','sz300346',
     'sz300383','sz300394','sz300442','sz300474','sz300475',
-    'sz300476','sz300499','sz300502','sz300567','sz300604',
-    'sz300655','sz300661','sz300666','sz300738','sz300870',
+    'sz300476','sz300499','sz300502','sz300548','sz300567',
+    'sz300570','sz300604','sz300655','sz300661','sz300666',
+    'sz300738','sz300870','sz300936','sz300990',
     'sz301018','sz301095','sz301165','sz301269','sz301308',
     'sh600160','sh600183','sh600584','sh600641','sh600667',
-    'sh601138',
+    'sh600895','sh601138',
     'sh603019','sh603186','sh603220','sh603496','sh603650',
-    'sh603690','sh603881','sh603986','sh605358',
+    'sh603690','sh603881','sh603890','sh603986','sh605358',
     'sh688008','sh688012','sh688019','sh688037','sh688041',
-    'sh688048','sh688072','sh688082','sh688106','sh688120',
+    'sh688048','sh688052','sh688072','sh688082','sh688106',
+    'sh688120',
     'sh688123','sh688126','sh688200','sh688206','sh688234',
     'sh688256','sh688268','sh688313','sh688361','sh688385',
     'sh688432','sh688498','sh688502','sh688515','sh688521',
@@ -44,9 +46,11 @@ STOCK_CODES = [
 # 腾讯财经API字段索引（~分隔，0基）
 # 3=最新价, 31=涨跌额, 32=涨跌幅(%), 38=换手率(%)
 # 39=动态市盈率, 44=流通市值, 45=总市值, 46=市净率
+# 62=年初至今涨跌幅(%)
 FIELDS = {
     'price': 3, 'change': 32, 'turnover': 38,
-    'pe': 39, 'mkt_cap': 45, 'pb': 46
+    'pe': 39, 'mkt_cap': 45, 'pb': 46,
+    'yearChange': 62
 }
 
 USER_AGENT = (
@@ -118,13 +122,13 @@ def main():
 
         for code in batch:
             vals = parsed.get(code, [])
-            if not vals or len(vals) < 46:
+            if not vals or len(vals) < 63:
                 fail += 1
                 result['stocks'].append({
                     'code': code[2:],  # 去掉 sz/sh 前缀
                     'status': 'error',
                     'price': '—', 'change': '—', 'turnover': '—',
-                    'pe': '—', 'pb': '—', 'mktCap': '—'
+                    'pe': '—', 'pb': '—'
                 })
                 continue
 
@@ -133,6 +137,7 @@ def main():
             turnover = extract_field(vals, 38)
             pe = extract_field(vals, 39)
             pb = extract_field(vals, 46)
+            year_change = extract_field(vals, 62)
 
             success += 1
             result['stocks'].append({
@@ -142,7 +147,8 @@ def main():
                 'change': change or '—',
                 'turnover': turnover or '—',
                 'pe': pe or '—',
-                'pb': pb or '—'
+                'pb': pb or '—',
+                'yearChange': year_change or '—'
             })
 
         time.sleep(0.5)  # 批次间隔

@@ -183,7 +183,7 @@ body{font-family:'Noto Sans SC',sans-serif;background:#0b0e17;color:#e0e6f0;line
     <a class="active" onclick="switchView('overview')">产业链总览</a>
     <a onclick="showAllStocks()">全部标的</a>
   </nav>
-  <div class="badge">2024-2025</div>
+  <div class="badge" id="navbarDate">数据加载中...</div>
 </div>
 
 <div class="container">
@@ -264,7 +264,9 @@ const CHAIN = [
        desc:'中国在光器件精密加工上已具备全球竞争力，天孚通信为全球龙头。',
        stocks:[
          {code:'300394',name:'天孚通信',logic:'光器件精密部件全球龙头（套筒/隔离器/FA），绑定中际旭创/新易盛',tag:'leader',signal:{pos:'全球光器件精密加工龙头',val:'合理偏高',cap:'基金重仓',risk:'单一客户集中度高'}},
-         {code:'000988',name:'华工科技',logic:'光模块+光器件+激光设备全栈，硅光布局',tag:'leader',signal:{pos:'光器件+激光双轮驱动',val:'合理',cap:'券商覆盖充分',risk:'业务板块多、聚焦度不足'}}
+         {code:'000988',name:'华工科技',logic:'光模块+光器件+激光设备全栈，硅光布局',tag:'leader',signal:{pos:'光器件+激光双轮驱动',val:'合理',cap:'券商覆盖充分',risk:'业务板块多、聚焦度不足'}},
+         {code:'300570',name:'太辰光',logic:'光纤连接器/光器件细分龙头，海外收入占比高',tag:'emerge',signal:{pos:'光纤连接器细分龙头',val:'合理',cap:'—',risk:'海外贸易摩擦'}},
+         {code:'300548',name:'博创科技',logic:'光器件+硅光模块，PLC光分路器全球份额领先',tag:'emerge',signal:{pos:'PLC光器件全球领先',val:'偏低',cap:'—',risk:'体量偏小'}}
        ]},
       {id:'oc-module',name:'光模块整机',level:1,cnRate:'全球占TOP10中7席',
        desc:'中国已主导全球光模块市场，800G/1.6T高速产品中国厂商份额超50%。',
@@ -286,7 +288,8 @@ const CHAIN = [
        desc:'高速覆铜板是AI服务器PCB的基础材料，生益科技已实现M4/M6级量产。',
        stocks:[
          {code:'600183',name:'生益科技',logic:'高速CCL绝对龙头，M4/M6级量产，AI服务器核心材料',tag:'leader',signal:{pos:'CCL国内第一',val:'合理',cap:'主力增持',risk:'原材料涨价侵蚀利润'}},
-         {code:'603186',name:'华正新材',logic:'高频高速CCL/CBF，高端产品突破',tag:'emerge',signal:{pos:'高频CCL国产替代先锋',val:'合理',cap:'—',risk:'高端产品占比待提升'}}
+         {code:'603186',name:'华正新材',logic:'高频高速CCL/CBF，高端产品突破',tag:'emerge',signal:{pos:'高频CCL国产替代先锋',val:'合理',cap:'—',risk:'高端产品占比待提升'}},
+         {code:'300936',name:'中英科技',logic:'高频覆铜板专精，通信基站+AI服务器双驱动',tag:'emerge',signal:{pos:'高频CCL弹性标的',val:'偏低',cap:'—',risk:'营收规模较小'}}
        ]},
       {id:'pcb-hdi',name:'高多层PCB',level:2,cnRate:'~35%',
        desc:'AI服务器/加速卡高多层PCB需求旺盛，中国厂商已有全球竞争力。',
@@ -315,7 +318,8 @@ const CHAIN = [
        marketData:{type:'pie',data:[{v:82,n:'ASML'},{v:10,n:'佳能'},{v:8,n:'尼康'}]},
        stocks:[
          {code:'688502',name:'茂莱光学',logic:'光刻机光学元件，配套上海微电子',tag:'bottleneck',signal:{pos:'光刻机核心光学部件',val:'偏高',cap:'—',risk:'单一客户依赖'}},
-         {code:'002222',name:'福晶科技',logic:'光刻机光学晶体/非线性晶体',tag:'emerge',signal:{pos:'光学晶体专精',val:'合理',cap:'—',risk:'市场规模有限'}}
+         {code:'002222',name:'福晶科技',logic:'光刻机光学晶体/非线性晶体',tag:'emerge',signal:{pos:'光学晶体专精',val:'合理',cap:'—',risk:'市场规模有限'}},
+         {code:'600895',name:'张江高科',logic:'持股上海微电子10%+，光刻机国产化核心受益',tag:'emerge',signal:{pos:'间接持有SMEE股权',val:'合理',cap:'—',risk:'非控股,受益程度有限'}}
        ]},
       {id:'eq-etch',name:'刻蚀设备',level:3,cnRate:'~20%',
        desc:'中微CCP/ICP刻蚀进入5nm产线，北方华创平台型覆盖。但高端仍落后泛林。',
@@ -355,7 +359,8 @@ const CHAIN = [
       {id:'eq-track',name:'涂胶显影',level:2,cnRate:'~60%',
        desc:'芯源微前道涂胶显影国产化率超60%，已突破核心环节。',
        stocks:[
-         {code:'688037',name:'芯源微',logic:'前道涂胶显影设备龙头，国产化率超60%',tag:'leader',signal:{pos:'涂胶显影国产替代',val:'合理',cap:'—',risk:'TEL垄断格局下份额待提升'}}
+         {code:'688037',name:'芯源微',logic:'前道涂胶显影设备龙头，国产化率超60%',tag:'leader',signal:{pos:'涂胶显影国产替代',val:'合理',cap:'—',risk:'TEL垄断格局下份额待提升'}},
+         {code:'300567',name:'精测电子',logic:'半导体检测+量测+涂胶显影布局',tag:'emerge',signal:{pos:'检测+涂胶双线',val:'合理',cap:'—',risk:'各业务线均非第一'}}
        ]}
     ]
   },
@@ -436,7 +441,8 @@ const CHAIN = [
        desc:'圣邦股份国内模拟芯片龙头，但全球份额极低（TI/ADI占主导）。',
        stocks:[
          {code:'300661',name:'圣邦股份',logic:'国内模拟芯片龙头，信号链+电源管理全覆盖',tag:'leader',signal:{pos:'国产模拟龙头',val:'偏高(P/E约60x)',cap:'—',risk:'全球竞争激烈'}},
-         {code:'688536',name:'思瑞浦',logic:'信号链模拟芯片，车规级突破',tag:'leader',signal:{pos:'信号链专精',val:'合理',cap:'—',risk:'—'}}
+         {code:'688536',name:'思瑞浦',logic:'信号链模拟芯片，车规级突破',tag:'leader',signal:{pos:'信号链专精',val:'合理',cap:'—',risk:'—'}},
+         {code:'688052',name:'纳芯微',logic:'隔离/驱动/传感模拟芯片，车规+工业双驱动',tag:'emerge',signal:{pos:'隔离芯片国产替代',val:'合理偏高',cap:'—',risk:'车规验证周期长'}}
        ]}
     ]
   },
@@ -482,7 +488,8 @@ const CHAIN = [
       {id:'svr-oem',name:'服务器代工',level:2,cnRate:'全球第1',
        desc:'工业富联独家代工英伟达GB200/GB300系列，全球份额40%+。',
        stocks:[
-         {code:'601138',name:'工业富联',logic:'全球AI服务器代工龙头，独家代工英伟达GB系列，AI服务器全球份额40%+',tag:'leader',signal:{pos:'全球算力代工龙头',val:'合理(P/E约25x)',cap:'外资重仓',risk:'代工利润率偏低'}}
+         {code:'601138',name:'工业富联',logic:'全球AI服务器代工龙头，独家代工英伟达GB系列，AI服务器全球份额40%+',tag:'leader',signal:{pos:'全球算力代工龙头',val:'合理(P/E约25x)',cap:'外资重仓',risk:'代工利润率偏低'}},
+         {code:'603890',name:'春秋电子',logic:'AI服务器精密结构件，切入英伟达供应链',tag:'emerge',signal:{pos:'服务器结构件弹性标的',val:'偏低',cap:'—',risk:'订单规模待验证'}}
        ]},
       {id:'svr-brand',name:'品牌服务器',level:2,cnRate:'国内第1',
        desc:'浪潮信息国内AI服务器市占超过50%，但GPU芯片供应受限。',
@@ -547,7 +554,8 @@ const CHAIN = [
       {id:'cool-cdu',name:'CDU/管路',level:1,cnRate:'全球领先',
        desc:'申菱环境CDU国内市占第一，在手订单38亿。',
        stocks:[
-         {code:'301018',name:'申菱环境',logic:'CDU市占国内第1，液冷订单38亿元，交付排至2027',tag:'leader',signal:{pos:'CDU国产第一',val:'合理',cap:'—',risk:'扩产进度不及预期'}}
+         {code:'301018',name:'申菱环境',logic:'CDU市占国内第1，液冷订单38亿元，交付排至2027',tag:'leader',signal:{pos:'CDU国产第一',val:'合理',cap:'—',risk:'扩产进度不及预期'}},
+         {code:'300990',name:'同飞股份',logic:'工业液冷温控，数据中心液冷新进入者',tag:'emerge',signal:{pos:'液冷温控弹性标的',val:'偏低',cap:'—',risk:'数据中心客户拓展期'}}
        ]},
       {id:'cool-fluid',name:'冷却液',level:3,cnRate:'~30%',
        desc:'氟化液为浸没液冷关键材料，巨化股份国内氟化工龙头。',
@@ -738,19 +746,21 @@ function showSubsector(sectorId, subId) {
     ${hasChart ? `<div class="sub-chart-wrap"><div class="c" id="chartSub_${sectorId}_${subId}"></div></div>` : `<div class="comp-desc">${sub.cnRate} — 暂无详细全球份额数据，以上述国产自给率/进口依赖度为参考。</div>`}
     <div class="sec-title" style="margin-top:0;font-size:14px"><i class="fas fa-table"></i> A股标的详情 <span class="tag">点击行查看四维信号卡</span></div>
     <table class="stock-tbl">
-      <thead><tr><th>公司名称</th><th>代码</th><th>核心定位</th><th>实时</th><th>PE</th><th>标签</th></tr></thead>
+      <thead><tr><th>公司名称</th><th>代码</th><th>核心定位</th><th>当日涨幅</th><th>年涨跌幅</th><th>PE</th><th>标签</th></tr></thead>
       <tbody>${sub.stocks.map(st => {
         const rt = RT[st.code] || {};
-        const price = rt.price || '—';
         const chg = rt.changePct || '';
+        const yr = rt.yearChange || '';
         const pe = rt.pe || '—';
         const chgHtml = chg ? fmtChange(chg) : '<span style="color:#667080">—</span>';
+        const yrHtml = yr ? fmtChange(yr) : '<span style="color:#667080">—</span>';
         return `
         <tr onclick="showCompany('${sectorId}','${subId}','${st.code}')">
           <td><strong>${st.name}</strong></td>
           <td><span class="code">${st.code}</span></td>
           <td>${st.logic}</td>
-          <td style="text-align:right;font-weight:600">${price}<br><span style="font-weight:400;font-size:10px">${chgHtml}</span></td>
+          <td style="text-align:center">${chgHtml}</td>
+          <td style="text-align:center">${yrHtml}</td>
           <td style="text-align:center">${pe}</td>
           <td>${tagHtml(st.tag)}</td>
         </tr>`;
@@ -799,7 +809,7 @@ function showCompany(sectorId, subId, code) {
   const realPB = rt.pb || '—';
   const realPrice = rt.price || '—';
   const realChg = rt.changePct || '—';
-  const realMktCap = rt.mktCap || '—';
+  const realYear = rt.yearChange || '—';
   const realTurnover = rt.turnover || '—';
   const valEstimate = calcValuationFromRT(realPE, realPB);
   const sc = document.getElementById('companyContent');
@@ -824,7 +834,7 @@ function showCompany(sectorId, subId, code) {
         <div class="field">
           <div class="label"><i class="fas fa-chart-line" style="margin-right:4px"></i> 估值水位</div>
           <div class="val">动态PE: ${realPE} &nbsp;|&nbsp; PB: ${realPB} &nbsp;|&nbsp; <span style="color:#4ecdc4;font-weight:600">${valEstimate}</span></div>
-          <div style="font-size:11px;color:#667080;margin-top:2px">市值 ${realMktCap}亿 &nbsp;|&nbsp; 换手 ${realTurnover}%</div>
+          <div style="font-size:11px;color:#667080;margin-top:2px">年涨跌幅 ${realYear !== '—' ? fmtChange(realYear) : '<span style="color:#667080">—</span>'} &nbsp;|&nbsp; 换手 ${realTurnover}%</div>
         </div>
         <div class="field ok">
           <div class="label"><i class="fas fa-coins" style="margin-right:4px"></i> 资本信号</div>
@@ -867,17 +877,23 @@ function showAllStocks() {
   sc.innerHTML = `
     <div style="font-size:12px;color:#667080;margin-bottom:10px">共 ${rows.length} 只标的</div>
     <table class="stock-tbl">
-      <thead><tr><th>公司</th><th>代码</th><th>所属环节</th><th>细分领域</th><th>核心定位</th><th>标签</th></tr></thead>
-      <tbody>${rows.map(r => `
+      <thead><tr><th>公司</th><th>代码</th><th>所属环节</th><th>细分领域</th><th>核心定位</th><th>当日涨幅</th><th>年涨跌幅</th><th>标签</th></tr></thead>
+      <tbody>${rows.map(r => {
+        const rt = RT[r.code] || {};
+        const chg = rt.changePct || '';
+        const yr = rt.yearChange || '';
+        return `
         <tr>
           <td><strong>${r.name}</strong></td>
           <td><span class="code">${r.code}</span></td>
           <td>${r.sector}</td>
           <td>${r.sub}</td>
           <td>${r.logic}</td>
+          <td style="text-align:center">${chg ? fmtChange(chg) : '<span style="color:#667080">—</span>'}</td>
+          <td style="text-align:center">${yr ? fmtChange(yr) : '<span style="color:#667080">—</span>'}</td>
           <td>${tagHtml(r.tag)}</td>
-        </tr>
-      `).join('')}</tbody>
+        </tr>`;
+      }).join('')}</tbody>
     </table>`;
   updateBreadcrumb([{label:'全部标的',action:null}]);
   switchView('allStocks');
@@ -964,15 +980,24 @@ async function loadDataJSON() {
             changePct: s.change || '—',
             pe: s.pe || '—',
             pb: s.pb || '—',
-            mktCap: '—',
-            turnover: s.turnover || '—'
+            mktCap: s.mktCap || '—',
+            turnover: s.turnover || '—',
+            yearChange: s.yearChange || '—'
           };
         }
       });
+      // 更新右上角日期
+      const nb = document.getElementById('navbarDate');
+      if (json.meta && json.meta.updatedAt) {
+        nb.textContent = '更新: ' + json.meta.updatedAt;
+      } else {
+        nb.textContent = '数据已加载';
+      }
       console.log(`[Data] loaded ${json.meta.successCount || json.stocks.length} stocks from data.json`);
     }
   } catch(e) {
     console.log('[Data] data.json not available, using live JSONP only');
+    document.getElementById('navbarDate').textContent = '实时行情模式';
     throw e;
   }
 }
